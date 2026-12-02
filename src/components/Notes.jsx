@@ -29,11 +29,7 @@ function Notes() {
     if (trimmedBody === "" || trimmedTitle === "") {
       return;
     }
-    const newNote = {
-      id: Date.now(),
-      title: form.title,
-      body: form.body,
-    };
+   
     try {
      const res = await fetch(API_URL + '/notes', {
         method: 'POST',
