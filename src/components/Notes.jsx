@@ -55,12 +55,29 @@ function Notes() {
     }
   }
 
-  const handleDeleteNote = useCallback(
-    (id) => {
-      setNotes(notes.filter((note) => note.id !== id));
-    },
-    [notes],
-  );
+ const handleDeleteNote = useCallback(
+  async (id) => {
+    setError('')
+
+    try {
+      const res = await fetch(API_URL + '/notes/' + id, {
+        method: 'DELETE',
+      })
+
+      if (!res.ok) {
+        throw new Error('The server answered ' + res.status)
+      }
+
+      setNotes(prevNotes =>
+        prevNotes.filter(note => note.id !== id)
+      )
+
+    } catch (err) {
+      setError(err.message)
+    }
+  },
+  [],
+)
 
   const [search, setSearch] = useState("");
   const titleRef = useRef(null);
